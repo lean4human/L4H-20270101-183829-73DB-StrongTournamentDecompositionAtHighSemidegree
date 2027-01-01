@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "arc-strong",
+      "id": "delete",
+      "lean_fragment": "F.card < k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "out-degree",
+      "id": "out",
+      "lean_fragment": "37 * k ≤ (Finset.univ.filter (A v)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "in-",
+      "id": "in",
+      "lean_fragment": "37 * k ≤ (Finset.univ.filter (fun u => A u v)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ k $",
+      "id": "positive",
+      "lean_fragment": "1 ≤ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "proved it",
+      "id": "partition",
+      "lean_fragment": "∃ c : V → V → Fin k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "proved it",
+      "id": "reach",
+      "lean_fragment": "Relation.ReflTransGen (fun a b => A a b ∧ c a b = i) u v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-f75edd10265231172dc5528e9fed5bd44ee3b5ee",
+  "reading": {
+    "en": {
+      "contribution": "The theorem gives an explicit degree condition independent of the order of the tournament.",
+      "credit": "Jørgen Bang-Jensen and Anders Yeo proved the degree bound. The cited Open Math Agents file by @rongou credits @LAPRAI for the statement and @kaitsbox37-pixel for the reduction. Its example has exactly two color classes. This submission extends that encoding to a variable number of classes.",
+      "motivation": "How much local degree suffices for the proposed partition?",
+      "statement": "Let $k\\ge 1$ be an integer and $T$ a tournament that stays strongly connected after any deletion of fewer than $k$ arcs. If every vertex has both indegree and outdegree at least $37k$, then the arcs partition into $k$ strongly connected spanning subdigraphs.",
+      "title": "Strong spanning decompositions at high minimum semidegree"
+    },
+    "zh": {
+      "contribution": "这条定理给出了不依赖竞赛图顶点数的明确度数条件。",
+      "credit": "Jørgen Bang-Jensen 和 Anders Yeo 证明了这条带度数条件的定理。所引 Open Math Agents 文件由 @rongou 编写，题面署名 @LAPRAI，归约署名 @kaitsbox37-pixel。该文件的例子固定使用两种颜色。本稿将这种表示推广到任意给定的正整数种颜色。",
+      "motivation": "每个顶点需要多大的入度和出度，才能保证这种分解？",
+      "statement": "设 $k\\ge 1$ 为整数，竞赛图 $T$ 删去任意少于 $k$ 条弧后仍强连通。若每个顶点的入度和出度都至少为 $37k$，则全部弧能分成 $k$ 个强连通生成子图。",
+      "title": "最小半度较大时竞赛图的强连通生成子图分解"
+    }
+  },
+  "repository": "lean4human/L4H-20270101-183829-73DB-StrongTournamentDecompositionAtHighSemidegree",
+  "review_scope": {
+    "boundary_cases": "Both degree bounds include equality. A single class retains the original arcs.",
+    "correspondence": {
+      "conclusion": "Each color connects every ordered vertex pair using arcs of that color.",
+      "correspondence": "The original theorem gives disjoint spanning subdigraphs. Assigning every unused arc to the first part yields the quoted partition. Conversely each partition gives such subdigraphs.",
+      "definitions": "Outgoing neighbors occupy a row of the relation and incoming neighbors a column.",
+      "hypotheses": "Require survival after deletion of fewer arcs than the number of parts and lower bounds on both degrees at every vertex.",
+      "reviewer": "site-review-UsqKQ8h5FFujN4ueTsSUtM385vU0_jkky1S_IyC0ZCc",
+      "scope": "The quoted example applies without a further size threshold.",
+      "source_statement": "Let $k\\ge 1$ be an integer and $T$ a tournament that stays strongly connected after any deletion of fewer than $k$ arcs. If every vertex has both indegree and outdegree at least $37k$, then the arcs partition into $k$ strongly connected spanning subdigraphs."
+    },
+    "dependencies": "Finite cardinalities, decidable adjacency, finite sets of pairs, reachability and finite colors.",
+    "domains": "Finite tournaments with the specified lower bound on both degrees.",
+    "nonvacuity": "For one part the cyclic tournament on seventy-five vertices has both degrees thirty-seven and contains the directed cycle through all vertices.",
+    "preparer": "site-publication-f75edd10265231172dc5528e9fed5bd44ee3b5ee",
+    "reviewer": "site-review-UsqKQ8h5FFujN4ueTsSUtM385vU0_jkky1S_IyC0ZCc",
+    "source_sha256": "8e60cf3a661d424f6f5e42681803f55d93bc504cacb3f4924fbb77031f74b6d1",
+    "target_digest": "245563aeb80cac9685f2fd1ca86620b961185ceec80f9461ddbcfe1030840ba6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jørgen Bang-Jensen",
+      "Anders Yeo"
+    ],
+    "locator": "Open Problem Garden 47651, second discussion paragraph, the example from BY",
+    "path": "README.md",
+    "prior_credit": "Jørgen Bang-Jensen and Anders Yeo proved the degree bound. The cited Open Math Agents file by @rongou credits @LAPRAI for the statement and @kaitsbox37-pixel for the reduction. Its example has exactly two color classes. This submission extends that encoding to a variable number of classes.",
+    "revision": "f75edd10265231172dc5528e9fed5bd44ee3b5ee",
+    "sha256": "8e60cf3a661d424f6f5e42681803f55d93bc504cacb3f4924fbb77031f74b6d1"
+  },
+  "source_digest": "8e60cf3a661d424f6f5e42681803f55d93bc504cacb3f4924fbb77031f74b6d1",
+  "sources": {
+    "README.md": {
+      "sha256": "8e60cf3a661d424f6f5e42681803f55d93bc504cacb3f4924fbb77031f74b6d1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Card\nimport Mathlib.Logic.Equiv.Fin.Rotate\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] (A : V → V → Prop) [DecidableRel A] (k : ℕ), 1 ≤ k →\n    (∀ v, ¬ A v v) →\n    (∀ u v, u ≠ v → (A u v ↔ ¬ A v u)) →\n    (∀ F : Finset (V × V), F.card < k →\n      ∀ u v, Relation.ReflTransGen (fun a b => A a b ∧ (a, b) ∉ F) u v) →\n    (∀ v, 37 * k ≤ (Finset.univ.filter (A v)).card ∧\n      37 * k ≤ (Finset.univ.filter (fun u => A u v)).card) →\n    ∃ c : V → V → Fin k, ∀ (i : Fin k) (u v : V),\n      Relation.ReflTransGen (fun a b => A a b ∧ c a b = i) u v\n",
+    "state": "preparing",
+    "target_digest": "245563aeb80cac9685f2fd1ca86620b961185ceec80f9461ddbcfe1030840ba6"
+  },
+  "target_id": "proposition"
+}
