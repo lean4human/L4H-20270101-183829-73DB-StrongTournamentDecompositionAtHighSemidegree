@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty deletion set is included at every positive k, testing original strong connectivity.",
+      "clause": "delete",
+      "conclusion": "The resulting graph must keep paths between each ordered pair of vertices.",
+      "definitions": "Only pairs that are arcs affect the surviving relation when a set is deleted.",
+      "dependencies": "Allowing nonarcs in the deletion set is equivalent by intersecting with the actual arc set.",
+      "hypotheses": "The size bound is strict, so deletions of exactly k arcs need not preserve connectivity.",
+      "nonvacuity": "In a regular five-vertex tournament no deletion of one arc can exhaust a directed cut of size at least two.",
+      "quantifiers": "Every finite set of ordered pairs with cardinality strictly below k is tested.",
+      "scope_and_credit": "This is the standard arc-connectivity premise used both in the conjecture and the 37k special case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at 37k satisfies the bound, whereas outdegree one less fails it.",
+      "clause": "out",
+      "conclusion": "The degree bound is a premise for the k-color strong spanning conclusion.",
+      "definitions": "The finite filter of A v counts outgoing arcs based at v.",
+      "dependencies": "The finite decision instance implements arc counting without additional degree assumptions.",
+      "hypotheses": "The threshold is at least 37k together with the separate indegree and arc-strong requirements.",
+      "nonvacuity": "An odd regular tournament of order 74k+1 has exactly 37k outgoing arcs at every vertex.",
+      "quantifiers": "The bound applies at every vertex of the finite tournament and for the specified positive k.",
+      "scope_and_credit": "The factor 37 is part of the Bang-Jensen and Yeo theorem as restated in Theorem 1.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An indegree of 37k qualifies even when it is the smallest indegree in the tournament.",
+      "clause": "in",
+      "conclusion": "The premise preserves the minimum semidegree assumption used to infer the decomposition.",
+      "definitions": "The finite filter A u v ranges over sources u for the fixed destination v.",
+      "dependencies": "The filter counts actual incoming arcs without relying on complementary-degree notation.",
+      "hypotheses": "The incoming requirement is conjunctive with the outgoing bound and the arc-strong guard.",
+      "nonvacuity": "An odd regular tournament of order 74k+1 has exactly 37k incoming arcs everywhere.",
+      "quantifiers": "Every vertex must satisfy the lower bound for incoming arcs at the same positive k.",
+      "scope_and_credit": "The separate incoming requirement matches the quoted example from Bang-Jensen and Yeo.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When k=1 the original strong tournament itself supplies the sole class.",
+      "clause": "positive",
+      "conclusion": "The conclusion provides reachability separately in every one of the k classes.",
+      "definitions": "Fin k is the full label set for the k requested factors.",
+      "dependencies": "A proof uses the positivity guard and ordinary finite reachability without a hidden bound on order.",
+      "hypotheses": "The explicit guard 1≤k retains the positive-number convention of k-arc-strong.",
+      "nonvacuity": "A directed triangle is a strongly connected test tournament at k=1.",
+      "quantifiers": "The target quantifies over every natural number k at least one and each finite tournament.",
+      "scope_and_credit": "This is the unrestricted number of classes in the opening Bang-Jensen and Yeo conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When k=1 every actual arc can be assigned the single label.",
+      "clause": "partition",
+      "conclusion": "Once disjoint strong spanning factors exist, extra arcs can be put in a class without destroying strong connectivity.",
+      "definitions": "Each actual arc receives one value of Fin k, so the selected arc sets are disjoint and exhaustive.",
+      "dependencies": "The arc predicate filters nonarcs, whose arbitrary labels have no mathematical effect.",
+      "hypotheses": "The hypotheses retain arc survival for every deletion size below k.",
+      "nonvacuity": "The cyclic regular tournament on five vertices admits the two classes checked in the review.",
+      "quantifiers": "The witness is a single label assignment for all ordered pairs and all k classes.",
+      "scope_and_credit": "The general Lean encoding uses variable k, while the credited partial Open Math Agents argument handles k=2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-length path verifies self-reachability without assuming a loop.",
+      "clause": "reach",
+      "conclusion": "Strong connectivity is tested globally, rather than just on vertices incident to a selected arc.",
+      "definitions": "Reflexive transitive closure supplies the directed path relation with equality allowed.",
+      "dependencies": "The resulting closure does not include reverse arcs unless they are realized by directed paths.",
+      "hypotheses": "Each edge of a path must be present in the original arc relation and pass the stated deletion or color filter.",
+      "nonvacuity": "The directed triangle has a directed path for every ordered pair.",
+      "quantifiers": "Every pair of original vertices is covered after deletion and again as applicable in each output class.",
+      "scope_and_credit": "The reachability construct matches spanning strong subdigraphs throughout the assigned source.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e06b37a6ba2f9cf5ee3cdc776febde9516a87a57065254219ef1f76db850f42f",
+  "repository": "lean4human/L4H-20270101-183829-73DB-StrongTournamentDecompositionAtHighSemidegree",
+  "reviewer_operation": "site-review-UsqKQ8h5FFujN4ueTsSUtM385vU0_jkky1S_IyC0ZCc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Theorem 1.1 in arXiv 2612.07611v2 restates the Bang-Jensen and Yeo bound as both minimum degrees at least 37k for a k-arc-strong tournament. Adding leftover arcs to an existing class of disjoint spanning strong subdigraphs preserves every path, so the proposed total arc coloring captures the quoted condition. The following findings check the quantifiers, domain, exact hypotheses, conclusion, boundary behavior and attribution of this frozen statement.",
+  "source_digest": "8e60cf3a661d424f6f5e42681803f55d93bc504cacb3f4924fbb77031f74b6d1",
+  "target_id": "proposition"
+}

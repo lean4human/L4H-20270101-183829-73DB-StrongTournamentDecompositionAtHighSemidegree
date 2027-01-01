@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "245563aeb80cac9685f2fd1ca86620b961185ceec80f9461ddbcfe1030840ba6",
-      "source": {
-        "revision": "f75edd10265231172dc5528e9fed5bd44ee3b5ee",
-        "path": "README.md",
-        "sha256": "8e60cf3a661d424f6f5e42681803f55d93bc504cacb3f4924fbb77031f74b6d1",
-        "authors": [
-          "Jørgen Bang-Jensen",
-          "Anders Yeo"
-        ],
-        "locator": "Open Problem Garden 47651, second discussion paragraph, the example from BY",
-        "prior_credit": "Jørgen Bang-Jensen and Anders Yeo proved the degree bound. The cited Open Math Agents file by @rongou credits @LAPRAI for the statement and @kaitsbox37-pixel for the reduction. Its example has exactly two color classes. This submission extends that encoding to a variable number of classes."
-      },
       "reading": {
         "en": {
           "statement": "Let $k\\ge 1$ be an integer and $T$ a tournament that stays strongly connected after any deletion of fewer than $k$ arcs. If every vertex has both indegree and outdegree at least $37k$, then the arcs partition into $k$ strongly connected spanning subdigraphs.",
@@ -36,7 +23,44 @@
           "title": "最小半度较大时竞赛图的强连通生成子图分解",
           "value": "这条定理给出了不依赖竞赛图顶点数的明确度数条件。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Both degree bounds include equality. A single class retains the original arcs.",
+        "correspondence": {
+          "conclusion": "Each color connects every ordered vertex pair using arcs of that color.",
+          "correspondence": "The original theorem gives disjoint spanning subdigraphs. Assigning every unused arc to the first part yields the quoted partition. Conversely each partition gives such subdigraphs.",
+          "definitions": "Outgoing neighbors occupy a row of the relation and incoming neighbors a column.",
+          "hypotheses": "Require survival after deletion of fewer arcs than the number of parts and lower bounds on both degrees at every vertex.",
+          "reviewer": "site-review-UsqKQ8h5FFujN4ueTsSUtM385vU0_jkky1S_IyC0ZCc",
+          "scope": "The quoted example applies without a further size threshold.",
+          "source_statement": "Let $k\\ge 1$ be an integer and $T$ a tournament that stays strongly connected after any deletion of fewer than $k$ arcs. If every vertex has both indegree and outdegree at least $37k$, then the arcs partition into $k$ strongly connected spanning subdigraphs."
+        },
+        "dependencies": "Finite cardinalities, decidable adjacency, finite sets of pairs, reachability and finite colors.",
+        "domains": "Finite tournaments with the specified lower bound on both degrees.",
+        "evidence": {
+          "audit_sha256": "985fad235373207a60ca945c02e72b3cf6a04a3d7fcf670e8d1cce974d65c663",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e06b37a6ba2f9cf5ee3cdc776febde9516a87a57065254219ef1f76db850f42f"
+        },
+        "nonvacuity": "For one part the cyclic tournament on seventy-five vertices has both degrees thirty-seven and contains the directed cycle through all vertices.",
+        "preparer": "site-publication-f75edd10265231172dc5528e9fed5bd44ee3b5ee",
+        "reviewer": "site-review-UsqKQ8h5FFujN4ueTsSUtM385vU0_jkky1S_IyC0ZCc",
+        "source_sha256": "8e60cf3a661d424f6f5e42681803f55d93bc504cacb3f4924fbb77031f74b6d1",
+        "target_digest": "245563aeb80cac9685f2fd1ca86620b961185ceec80f9461ddbcfe1030840ba6"
+      },
+      "source": {
+        "authors": [
+          "Jørgen Bang-Jensen",
+          "Anders Yeo"
+        ],
+        "locator": "Open Problem Garden 47651, second discussion paragraph, the example from BY",
+        "path": "README.md",
+        "prior_credit": "Jørgen Bang-Jensen and Anders Yeo proved the degree bound. The cited Open Math Agents file by @rongou credits @LAPRAI for the statement and @kaitsbox37-pixel for the reduction. Its example has exactly two color classes. This submission extends that encoding to a variable number of classes.",
+        "revision": "f75edd10265231172dc5528e9fed5bd44ee3b5ee",
+        "sha256": "8e60cf3a661d424f6f5e42681803f55d93bc504cacb3f4924fbb77031f74b6d1"
+      },
+      "state": "ready",
+      "target_digest": "245563aeb80cac9685f2fd1ca86620b961185ceec80f9461ddbcfe1030840ba6"
     }
   }
 }
